@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0hex01 — APT Repo for Debian 13</title>
+<meta name="description" content="A signed third-party APT repository for Debian 13 (Trixie) on amd64.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="copy.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">0HEX01 <span class="brand-sep">/</span> APT REPO</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#setup">Setup</a>
+    <a href="#packages">Packages</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hero-label">DEBIAN 13 / TRIXIE</p>
+      <h1 class="hero-title">0hex01<br><span class="accent">APT Repo.</span></h1>
+      <p class="hero-intro">A signed third-party APT repository for Debian 13 (Trixie)
+        on amd64. Created and maintained by 0hex01.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#setup">Add to Debian</a>
+        <a class="btn btn-ghost" href="#packages">Browse packages</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="hero-logo-frame">
+        <span class="tick tick-tl" aria-hidden="true"></span>
+        <span class="tick tick-tr" aria-hidden="true"></span>
+        <span class="tick tick-bl" aria-hidden="true"></span>
+        <span class="tick tick-br" aria-hidden="true"></span>
+        <img class="hero-logo" src="0hex01-repo-logo.png" width="1024" height="853"
+             alt="0hex01 repository mark">
+      </div>
+      <figcaption class="hero-caption">01 / REPOSITORY MARK</figcaption>
+    </figure>
+  </section>
+
+  <p class="strip">DEBIAN 13 · AMD64 · GPG-SIGNED</p>
+
+  <section id="setup" class="setup">
+    <h2>Add the repository</h2>
+    <p class="setup-lede">Three steps. APT uses the signing key to verify the
+      repository metadata, then checks package downloads against the hashes in
+      that metadata.</p>
+
+    <div class="step">
+      <p class="step-label"><span class="step-num">01</span> Fetch the signing key</p>
+      <p>These commands use <code>curl</code> and <code>sudo</code>. The key lands in
+        <code>/usr/share/keyrings/</code> where APT can pin it to this repo
+        only — it never joins the global trusted keyring.</p>
+      <div class="codewrap">
+        <button type="button" class="copy" data-copy="install-key"
+                aria-label="Copy signing key commands"><svg class="copy-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="4" y="1" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="4" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-label">Copy</span></button>
+        <pre><code id="install-key">sudo curl -fsSL https://0hex01.github.io/0hex01-apt-repo/0hex01.gpg \
+  -o /usr/share/keyrings/0hex01.gpg
+sudo chmod 0644 /usr/share/keyrings/0hex01.gpg</code></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <p class="step-label"><span class="step-num">02</span> Register the source</p>
+      <p>The <code>signed-by=</code> option ties this source to the key above, so
+        APT verifies <code>0hex01.github.io/0hex01-apt-repo</code> with
+        <code>0hex01.gpg</code> and nothing else. The
+        <code>stable main</code> channel is this repo's own release track — it is
+        independent and unrelated to Debian's official archive.</p>
+      <div class="codewrap">
+        <button type="button" class="copy" data-copy="add-source"
+                aria-label="Copy source registration commands"><svg class="copy-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="4" y="1" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="4" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-label">Copy</span></button>
+        <pre><code id="add-source">printf '%s %s\n' \
+  'deb [arch=amd64 signed-by=/usr/share/keyrings/0hex01.gpg]' \
+  'https://0hex01.github.io/0hex01-apt-repo stable main' \
+  | sudo tee /etc/apt/sources.list.d/0hex01.list &gt;/dev/null
+
+sudo apt update</code></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <p class="step-label"><span class="step-num">03</span> Install a package</p>
+      <div class="codewrap">
+        <button type="button" class="copy" data-copy="install-terminal9"
+                aria-label="Copy Terminal9 install command"><svg class="copy-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="4" y="1" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="4" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-label">Copy</span></button>
+        <pre><code id="install-terminal9">sudo apt install terminal9</code></pre>
+      </div>
+    </div>
+
+    <p class="setup-note">Prefer to inspect before running anything?
+      <a href="https://github.com/0hex01/0hex01-apt-repo/blob/main/install.sh">Review the stable + unstable installer</a> —
+      that script also enables the unstable channel, whereas the commands here
+      add only stable. You can also browse the <a href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/Packages">package index</a>
+      or download the <a href="https://0hex01.github.io/0hex01-apt-repo/0hex01.gpg">public signing key</a>.</p>
+    <p class="fingerprint">Signing fingerprint
+      <code>F68F&nbsp;020A&nbsp;817D&nbsp;6F1F&nbsp;4A1D&nbsp;1EF2&nbsp;619B&nbsp;0806&nbsp;6E47&nbsp;2D19</code></p>
+  </section>
+
+  <section id="packages" class="packages">
+    <h2>Stable packages</h2>
+    <p class="setup-lede">All 16 packages in the signed stable index. Where a separate source repo could not be verified, the link opens that package in the APT repository.</p>
+    <ul class="pkg-list">
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/0hex01-firewall_1.0.0_amd64.deb">0hex01 Firewall</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Firewall utility.</span><code class="pkg-cmd">sudo apt install 0hex01-firewall</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/conky-fix-kodachi_1.0.1_all.deb">Conky Fix for Kodachi</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Lets clicks pass through Conky to desktop icons.</span><code class="pkg-cmd">sudo apt install conky-fix-kodachi</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/conky-fix-trixie_1.0.0_all.deb">Conky Fix for Trixie</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Lets clicks pass through Conky on Debian Trixie.</span><code class="pkg-cmd">sudo apt install conky-fix-trixie</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/ctrlaltdel_1.0.3_all.deb">CtrlAltDel</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Toggles the desktop exit menu.</span><code class="pkg-cmd">sudo apt install ctrlaltdel</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/disk-wiper">Disk Wiper</a><span class="pkg-link-kind">GitHub repo</span></div><span class="pkg-desc">Disk wiping and free-space overwriting utility.</span><code class="pkg-cmd">sudo apt install disk-wiper</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/conkd">Dodomeki</a><span class="pkg-link-kind">GitHub repo</span></div><span class="pkg-desc">Conky desktop theme.</span><code class="pkg-cmd">sudo apt install dodomeki</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/kuchikopi_1.0.3_all.deb">Kuchikopi</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Green Conky desktop theme.</span><code class="pkg-cmd">sudo apt install kuchikopi</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/nvidia615_1.0.0_all.deb">NVIDIA 615</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Driver installer for NVIDIA RTX 5060 hardware.</span><code class="pkg-cmd">sudo apt install nvidia615</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/personal-vpn_1.0.1-1_amd64.deb">Personal VPN</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">GTK connection manager for OpenVPN and WireGuard.</span><code class="pkg-cmd">sudo apt install personal-vpn</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/Asus-Armoury-Crate">RGB ROG</a><span class="pkg-link-kind">Related GitHub repo</span></div><span class="pkg-desc">ASUS ROG keyboard lighting utility.</span><code class="pkg-cmd">sudo apt install rgb-rog-1.0.2</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/sandboxed_1.0.0_amd64.deb">Sandboxed</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Sandbox environment for Debian.</span><code class="pkg-cmd">sudo apt install sandboxed</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/screen-timeout">Screen Timeout</a><span class="pkg-link-kind">GitHub repo</span></div><span class="pkg-desc">Controls X11 screen blanking and DPMS.</span><code class="pkg-cmd">sudo apt install screen-timeout</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/Shorts_cpp_final">Shorts</a><span class="pkg-link-kind">GitHub repo</span></div><span class="pkg-desc">Desktop shortcut manager.</span><code class="pkg-cmd">sudo apt install shorts</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/terminal9_2.1">Terminal9</a><span class="pkg-link-kind">GitHub repo</span></div><span class="pkg-desc">GTK terminal emulator with Bash history suggestions.</span><code class="pkg-cmd">sudo apt install terminal9</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo/blob/main/dists/stable/main/binary-amd64/vpn-manager_1.0.1_amd64.deb">VPN Manager</a><span class="pkg-link-kind">APT package</span></div><span class="pkg-desc">Connection manager for OpenVPN and WireGuard.</span><code class="pkg-cmd">sudo apt install vpn-manager</code></li>
+      <li><div><a class="pkg-name" href="https://github.com/0hex01/vpnman">VPNMan</a><span class="pkg-link-kind">GitHub repo</span></div><span class="pkg-desc">ProtonVPN OpenVPN connection manager.</span><code class="pkg-cmd">sudo apt install vpnman</code></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Created by 0hex01 · <a href="https://github.com/0hex01/0hex01-apt-repo">GitHub repo</a></p>
+</footer>
+
+<p class="copy-status" role="status" aria-live="polite"></p>
+
+</body>
+</html>
