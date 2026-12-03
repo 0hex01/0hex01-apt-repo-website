@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitemap — 0hex01 APT Repo</title>
+<meta name="description" content="Sitemap for the 0hex01 APT repository site.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">0HEX01 <span class="brand-sep">/</span> APT REPO</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html#setup">Setup</a>
+    <a href="index.html#packages">Packages</a>
+    <a href="sitemap.html">Sitemap</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="setup">
+    <h2>Sitemap</h2>
+    <p class="setup-lede">All pages and sections of this site.</p>
+
+    <div class="step">
+      <p class="step-label"><span class="step-num">01</span> Pages</p>
+      <ul class="pkg-list">
+        <li><div><a class="pkg-name" href="index.html">Home</a><span class="pkg-link-kind">Page</span></div><span class="pkg-desc">Repository overview, setup instructions, and package list.</span></li>
+        <li><div><a class="pkg-name" href="sitemap.html">Sitemap</a><span class="pkg-link-kind">Page</span></div><span class="pkg-desc">This page.</span></li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <p class="step-label"><span class="step-num">02</span> Sections on the home page</p>
+      <ul class="pkg-list">
+        <li><div><a class="pkg-name" href="index.html#setup">Add the repository</a><span class="pkg-link-kind">Section</span></div><span class="pkg-desc">Three-step APT setup: signing key, source registration, package install.</span></li>
+        <li><div><a class="pkg-name" href="index.html#packages">Stable packages</a><span class="pkg-link-kind">Section</span></div><span class="pkg-desc">All packages in the signed stable index.</span></li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <p class="step-label"><span class="step-num">03</span> Repository files</p>
+      <ul class="pkg-list">
+        <li><div><a class="pkg-name" href="https://0hex01.github.io/0hex01-apt-repo/dists/stable/main/binary-amd64/Packages">Package index</a><span class="pkg-link-kind">APT metadata</span></div><span class="pkg-desc">Signed stable package list for amd64.</span></li>
+        <li><div><a class="pkg-name" href="https://0hex01.github.io/0hex01-apt-repo/0hex01.gpg">Public signing key</a><span class="pkg-link-kind">GPG key</span></div><span class="pkg-desc">Key used to verify repository metadata.</span></li>
+        <li><div><a class="pkg-name" href="https://github.com/0hex01/0hex01-apt-repo">GitHub repository</a><span class="pkg-link-kind">External</span></div><span class="pkg-desc">Source, installer script, and repository history.</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Created by 0hex01 · <a href="https://github.com/0hex01/0hex01-apt-repo">GitHub repo</a></p>
+</footer>
+
+<p class="copy-status" role="status" aria-live="polite"></p>
+
+</body>
+</html>
